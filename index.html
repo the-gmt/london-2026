@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>London 2026 — Geoff &amp; Kathy</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F0F2ED;color:#1A1A1A;min-height:100vh}
+.app{max-width:720px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 40px rgba(0,0,0,0.08)}
+.header{background:#1B3A2D;padding:22px 24px 18px}
+.header-title{font-size:22px;font-weight:600;color:#fff;letter-spacing:-0.3px}
+.header-sub{font-size:13px;color:rgba(255,255,255,0.55);margin-top:5px}
+.tab-nav{display:flex;border-bottom:1px solid #E8EDE4;background:#fff;padding:0 24px;gap:2px}
+.tab-btn{background:none;border:none;border-bottom:2px solid transparent;padding:12px 16px;font-size:13px;font-weight:500;color:#888;cursor:pointer;margin-bottom:-1px;font-family:inherit}
+.tab-btn.active{color:#1B3A2D;border-bottom-color:#1B3A2D}
+.view{display:none}.view.active{display:block}
+.day-nav{display:flex;gap:7px;padding:14px 24px;overflow-x:auto;border-bottom:1px solid #ECEEE8;scrollbar-width:none}
+.day-nav::-webkit-scrollbar{display:none}
+.day-btn{flex-shrink:0;border:1px solid #D5D8D0;background:#fff;border-radius:8px;padding:7px 13px;font-size:11px;font-weight:500;cursor:pointer;color:#666;line-height:1.5;text-align:center;font-family:inherit}
+.day-btn:hover{background:#F5F7F2;border-color:#B8BDB0}
+.day-btn.ab{background:#2A4A1A;color:#fff;border-color:#2A4A1A}
+.day-btn.ag{background:#1A3F6F;color:#fff;border-color:#1A3F6F}
+.day-content{display:none}.day-content.active{display:block}
+.day-header{padding:16px 24px;border-bottom:1px solid #ECEEE8;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.day-title{font-size:16px;font-weight:600}
+.day-sub{font-size:12px;color:#777;margin-top:3px}
+.wb{font-size:11px;font-weight:600;padding:4px 11px;border-radius:20px;flex-shrink:0;white-space:nowrap}
+.wb-both{background:#EAF3DE;color:#3B6D11}
+.wb-geoff{background:#E6F1FB;color:#185FA5}
+.activity{display:flex;gap:16px;padding:13px 24px;border-bottom:1px solid #F2F2EE}
+.activity:last-of-type{border-bottom:none}
+.at{font-size:11px;font-family:'SF Mono',Monaco,Consolas,monospace;color:#AAA;width:46px;flex-shrink:0;padding-top:2px}
+.ab-inner{flex:1;min-width:0}
+.anr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:3px}
+.an{font-size:14px;font-weight:500}
+.ad{font-size:12px;color:#666;line-height:1.65}
+.tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:4px}
+.tu{background:#FDEDED;color:#CC2020}
+.tb{background:#FEF6E4;color:#B5720D}
+.tt{background:#E6F1FB;color:#185FA5}
+.day-note{padding:12px 24px;font-size:12px;color:#777;font-style:italic;background:#F7F8F5;border-top:1px solid #ECEEE8}
+.sh{padding:9px 24px;background:#F7F8F5;border-bottom:1px solid #ECEEE8;font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:0.6px}
+.bc{padding:14px 24px;border-bottom:1px solid #ECEEE8;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.bn{font-size:14px;font-weight:500;margin-bottom:2px}
+.bday{font-size:11px;color:#AAA;margin-bottom:4px}
+.bnote{font-size:12px;color:#666}
+.burl{font-size:11px;font-family:monospace;color:#185FA5;margin-top:4px;text-decoration:none;display:inline-block}
+.burl:hover{text-decoration:underline}
+.ub{font-size:11px;font-weight:600;padding:4px 11px;border-radius:20px;flex-shrink:0;white-space:nowrap}
+.ut{background:#FDEDED;color:#CC2020}
+.us{background:#FEF6E4;color:#B5720D}
+.uo{background:#F0F0EC;color:#888}
+.alert-banner{padding:14px 24px;background:#FDEDED}
+.alert-title{font-size:13px;font-weight:600;color:#CC2020;margin-bottom:4px}
+.alert-body{font-size:12px;color:#A31C1C;line-height:1.65}
+.tc{display:flex;gap:14px;padding:13px 24px;border-bottom:1px solid #ECEEE8;align-items:flex-start}
+.ti{font-size:16px;flex-shrink:0;width:24px}
+.tname{font-size:14px;font-weight:500;display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.tlabel{font-size:10px;font-weight:500;padding:2px 8px;border-radius:4px;background:#F0F0EC;color:#888}
+.treason{font-size:12px;color:#666;line-height:1.65}
+.adj{padding:16px 24px;background:#EAF3DE}
+.adj-t{font-size:13px;font-weight:600;color:#3B6D11;margin-bottom:4px}
+.adj-b{font-size:12px;color:#555;line-height:1.65}
+.footer{padding:20px 24px;border-top:1px solid #ECEEE8;text-align:center;font-size:11px;color:#BBB}
+@media(max-width:480px){
+  .header{padding:18px 16px 14px}
+  .tab-nav,.day-nav{padding-left:16px;padding-right:16px}
+  .day-header,.activity,.bc,.tc,.day-note,.sh,.adj,.alert-banner,.footer{padding-left:16px;padding-right:16px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="header">
+  <div class="header-title">London 2026 🇬🇧</div>
+  <div class="header-sub">14–19 June &middot; Wellington by Blue Orchid &middot; Geoff &amp; Kathy</div>
+</div>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('itinerary',this)">📅 Itinerary</button>
+  <button class="tab-btn" onclick="switchTab('bookings',this)">📋 Pre-bookings</button>
+  <button class="tab-btn" onclick="switchTab('tradeoffs',this)">⚖️ Tradeoffs</button>
+</div>
+
+<!-- ITINERARY -->
+<div class="view active" id="view-itinerary">
+  <div class="day-nav">
+    <button class="day-btn ab" onclick="switchDay(0)" id="db0">✈ Jun 14<br>Arrival</button>
+    <button class="day-btn" onclick="switchDay(1)" id="db1">Jun 15<br>Geoff solo</button>
+    <button class="day-btn" onclick="switchDay(2)" id="db2">Jun 16<br>Geoff solo</button>
+    <button class="day-btn" onclick="switchDay(3)" id="db3">Jun 17<br>Both</button>
+    <button class="day-btn" onclick="switchDay(4)" id="db4">Jun 18<br>Both</button>
+    <button class="day-btn" onclick="switchDay(5)" id="db5">Jun 19<br>Departure</button>
+  </div>
+
+  <!-- DAY 0 -->
+  <div class="day-content active" id="day-0">
+    <div class="day-header"><div><div class="day-title">Arrival day</div><div class="day-sub">Rest &amp; gentle orientation</div></div><span class="wb wb-both">Both together</span></div>
+    <div class="activity"><div class="at">06:35</div><div class="ab-inner"><div class="anr"><span class="an">Land at Heathrow</span></div><div class="ad">Allow 2–2.5 hrs for immigration and baggage. Elizabeth line Heathrow → Paddington (~35 min), then District/Circle line to Victoria (~10 min).</div></div></div>
+    <div class="activity"><div class="at">~09:30</div><div class="ab-inner"><div class="anr"><span class="an">Arrive at the Wellington</span><span class="tag tt">tip</span></div><div class="ad">Room may not be ready — store bags and get outside into daylight. Natural light is your best weapon against jet lag.</div></div></div>
+    <div class="activity"><div class="at">10:30</div><div class="ab-inner"><div class="anr"><span class="an">St. James's Park walk</span></div><div class="ad">10-min walk from the hotel. Lake, pelicans, views toward Buckingham Palace. Let London wash over you.</div></div></div>
+    <div class="activity"><div class="at">11:30</div><div class="ab-inner"><div class="anr"><span class="an">Buckingham Palace gates</span></div><div class="ad">Walk past the Victoria Memorial and the front gates. You'll see it properly Thursday for the Changing of the Guard.</div></div></div>
+    <div class="activity"><div class="at">12:30</div><div class="ab-inner"><div class="anr"><span class="an">Lunch near Victoria</span></div><div class="ad">Keep it local. The Jugged Hare on Buckingham Palace Road, or any nearby gastropub.</div></div></div>
+    <div class="activity"><div class="at">14:00</div><div class="ab-inner"><div class="anr"><span class="an">Short rest (max 90 min)</span></div><div class="ad">Enough to recharge without resetting your body clock to Canadian time. Set an alarm.</div></div></div>
+    <div class="activity"><div class="at">16:00</div><div class="ab-inner"><div class="anr"><span class="an">Westminster Bridge walk</span></div><div class="ad">Your first Thames moment. Big Ben, Houses of Parliament, the South Bank. Walk across and back.</div></div></div>
+    <div class="activity"><div class="at">18:30</div><div class="ab-inner"><div class="anr"><span class="an">Early dinner + one pint</span></div><div class="ad">Stay close to the hotel. Nothing ambitious tonight — local gastropub near Victoria.</div></div></div>
+    <div class="activity"><div class="at">21:00</div><div class="ab-inner"><div class="anr"><span class="an">Bed — stick to it</span></div><div class="ad">The single most important thing on Day 1. Sleeping at local time tonight means you wake up ready Monday.</div></div></div>
+    <div class="day-note">Keep Day 1 gentle. Over-doing it will ruin Day 2.</div>
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="day-content" id="day-1">
+    <div class="day-header"><div><div class="day-title">Geoff solo — Museums I</div><div class="day-sub">Churchill War Rooms + V&amp;A · Kathy at conference</div></div><span class="wb wb-geoff">Geoff solo</span></div>
+    <div class="activity"><div class="at">09:30</div><div class="ab-inner"><div class="anr"><span class="an">Churchill War Rooms</span><span class="tag tb">pre-book</span></div><div class="ad">15-min walk from the hotel. Underground Cabinet War Rooms where Churchill ran WWII. Genuinely gripping — budget 2 hrs. iwm.org.uk</div></div></div>
+    <div class="activity"><div class="at">11:45</div><div class="ab-inner"><div class="anr"><span class="an">Lunch near Westminster</span></div><div class="ad">The Red Lion on Parliament Street is a proper Westminster pub — good midday stop.</div></div></div>
+    <div class="activity"><div class="at">13:30</div><div class="ab-inner"><div class="anr"><span class="an">V&amp;A Museum</span></div><div class="ad">Victoria → South Kensington by tube (3 stops) or 30-min walk through Hyde Park. Free. Fashion, jewellery, furniture, ceramics across 5,000 years. Budget 2.5–3 hrs.</div></div></div>
+    <div class="activity"><div class="at">17:00</div><div class="ab-inner"><div class="anr"><span class="an">Natural History Museum exterior</span></div><div class="ad">Right next door to the V&amp;A — the Romanesque façade is spectacular. Worth a look without going in.</div></div></div>
+    <div class="activity"><div class="at">19:00</div><div class="ab-inner"><div class="anr"><span class="an">Dinner + pub</span></div><div class="ad">The Cross Keys (Chelsea) and The Devonshire are on your shortlist. Kensington Church Street has good options.</div></div></div>
+    <div class="activity"><div class="at">Evening</div><div class="ab-inner"><div class="anr"><span class="an">Camden Market (optional solo)</span><span class="tag tt">tip</span></div><div class="ad">Northern line from South Kensington → Camden Town (~35 min). Lively on weekday evenings — your only window for Camden on this trip.</div></div></div>
+    <div class="day-note">Mithraeum is closed Mondays — saved for Tuesday.</div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-content" id="day-2">
+    <div class="day-header"><div><div class="day-title">Geoff solo — Museums II</div><div class="day-sub">British Museum + Mithraeum + City · Kathy at conference</div></div><span class="wb wb-geoff">Geoff solo</span></div>
+    <div class="activity"><div class="at">10:00</div><div class="ab-inner"><div class="anr"><span class="an">British Museum</span><span class="tag tb">pre-book</span></div><div class="ad">Free. Book a timed entry slot. Rosetta Stone, Elgin Marbles, Egyptian mummies, the Great Court. Budget 2–3 hrs.</div></div></div>
+    <div class="activity"><div class="at">13:00</div><div class="ab-inner"><div class="anr"><span class="an">Lunch in Bloomsbury</span></div><div class="ad">The Museum Tavern (directly opposite) is a stately Victorian pub — the natural choice.</div></div></div>
+    <div class="activity"><div class="at">14:30</div><div class="ab-inner"><div class="anr"><span class="an">Mithraeum (Bloomberg)</span><span class="tag tb">pre-book</span></div><div class="ad">Free but requires timed booking at londonmithraeum.com. Actual 3rd-century Roman temple ruins excavated beneath a modern City office tower. One of London's most underrated experiences.</div></div></div>
+    <div class="activity"><div class="at">15:30</div><div class="ab-inner"><div class="anr"><span class="an">City of London wander</span></div><div class="ad">Royal Exchange, Bank of England exterior, Cornhill. Beautiful streets in the late afternoon. St Paul's is a short walk west.</div></div></div>
+    <div class="activity"><div class="at">17:00</div><div class="ab-inner"><div class="anr"><span class="an">Leadenhall Market (preview)</span></div><div class="ad">10-min walk from the Mithraeum. You'll return with Kathy on Friday — just a quick look today.</div></div></div>
+    <div class="activity"><div class="at">18:00</div><div class="ab-inner"><div class="anr"><span class="an">Jamaica Wine House</span></div><div class="ad">Tucked in a courtyard off Cornhill — one of London's oldest taverns. Ye Olde Mitre (Hatton Garden) is another classic if you want a second stop.</div></div></div>
+    <div class="day-note">The Mithraeum is unlike anything else in the city. Don't skip it.</div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-content" id="day-3">
+    <div class="day-header"><div><div class="day-title">WB Studio Tour + Covent Garden</div><div class="day-sub">Harry Potter → West End evening</div></div><span class="wb wb-both">Both together</span></div>
+    <div class="activity"><div class="at">08:30</div><div class="ab-inner"><div class="anr"><span class="an">Leave for Euston</span></div><div class="ad">Victoria line from Victoria → Euston (~10 min). Buy train tickets on Trainline in advance.</div></div></div>
+    <div class="activity"><div class="at">09:00</div><div class="ab-inner"><div class="anr"><span class="an">Train: Euston → Watford Junction</span></div><div class="ad">~20 min. Trains every 10–15 min. Look for the WB Studios shuttle bus outside the station.</div></div></div>
+    <div class="activity"><div class="at">09:20</div><div class="ab-inner"><div class="anr"><span class="an">Shuttle to the studio</span></div><div class="ad">Free shuttle from Watford Junction → studio entrance (~15 min ride).</div></div></div>
+    <div class="activity"><div class="at">10:00</div><div class="ab-inner"><div class="anr"><span class="an">WB Studio Tour — The Making of Harry Potter</span><span class="tag tu">book today</span></div><div class="ad">Budget 3.5–4 hours. The Great Hall, original props and costumes, Diagon Alley, the Hogwarts Express, the Forbidden Forest, and the 1:24 scale Hogwarts Castle model. Genuinely impressive even for casual fans.</div></div></div>
+    <div class="activity"><div class="at">~15:00</div><div class="ab-inner"><div class="anr"><span class="an">Back in central London</span></div><div class="ad">Shuttle → Watford Junction → train to Euston. Short walk or quick tube to Covent Garden.</div></div></div>
+    <div class="activity"><div class="at">15:30</div><div class="ab-inner"><div class="anr"><span class="an">Covent Garden + Neal's Yard</span></div><div class="ad">Explore the piazza and market stalls. Duck through to Neal's Yard — the colourful courtyard. Also: Cecil Court (Bookseller's Row, 5 min away) — the lane that inspired Diagon Alley. A nice HP bookend.</div></div></div>
+    <div class="activity"><div class="at">19:00</div><div class="ab-inner"><div class="anr"><span class="an">Dinner: Cicchetti by San Carlo or Seven Dials Market</span></div><div class="ad">Cicchetti is Italian small plates and very good. Seven Dials Market is a food hall — great for variety.</div></div></div>
+    <div class="activity"><div class="at">21:00</div><div class="ab-inner"><div class="anr"><span class="an">The Lamb &amp; Flag</span></div><div class="ad">Hidden in a Covent Garden alley — one of London's oldest pubs. Dickens drank here. Go before dinner if timing works.</div></div></div>
+    <div class="activity"><div class="at">Optional</div><div class="ab-inner"><div class="anr"><span class="an">West End show</span><span class="tag tt">tip</span></div><div class="ad">You're in the heart of theatre land — tonight is the ideal night. Check TodayTix or the TKTS booth in Leicester Square for same-week availability.</div></div></div>
+    <div class="day-note">Book the WB Studio Tour immediately — it sells out weeks ahead in summer. wbstudiotour.co.uk</div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day-content" id="day-4">
+    <div class="day-header"><div><div class="day-title">Royal London → Battersea → Thames</div><div class="day-sub">West to east via the river — your biggest day</div></div><span class="wb wb-both">Both together</span></div>
+    <div class="activity"><div class="at">09:30</div><div class="ab-inner"><div class="anr"><span class="an">Walk through St. James's Park</span></div><div class="ad">Leave the hotel and walk through the park toward Whitehall. Pelicans, the lake, Buckingham Palace in the background — one of the best morning walks in London.</div></div></div>
+    <div class="activity"><div class="at">11:00</div><div class="ab-inner"><div class="anr"><span class="an">Changing of the Guard — Horse Guards Parade</span></div><div class="ad">Mon–Sat at 11am on the Whitehall side. More accessible and less crowded than Buckingham Palace — you can actually see what's happening.</div></div></div>
+    <div class="activity"><div class="at">11:30</div><div class="ab-inner"><div class="anr"><span class="an">Buckingham Palace</span></div><div class="ad">5-min walk from Horse Guards. Victoria Memorial, the gates, the full façade. State Rooms only open August–October, so exterior only this visit.</div></div></div>
+    <div class="activity"><div class="at">12:30</div><div class="ab-inner"><div class="anr"><span class="an">Lunch near Belgravia</span></div><div class="ad">Plenty of options in the area. Or grab something and eat in St James's Park on the way.</div></div></div>
+    <div class="activity"><div class="at">13:00</div><div class="ab-inner"><div class="anr"><span class="an">Tube to Notting Hill</span></div><div class="ad">Green Park → Central line → Notting Hill Gate (~15 min). Walk Portobello Road and the pastel-coloured streets.</div></div></div>
+    <div class="activity"><div class="at">13:15</div><div class="ab-inner"><div class="anr"><span class="an">Notting Hill</span></div><div class="ad">Portobello Road, pastel terraced houses, independent bookshops. Note: antiques stalls are mainly Saturdays — the neighbourhood is lovely regardless.</div></div></div>
+    <div class="activity"><div class="at">15:00</div><div class="ab-inner"><div class="anr"><span class="an">Peggy Porschen afternoon tea</span><span class="tag tb">pre-book</span></div><div class="ad">Belgravia (Elizabeth Street). Taxi from Notting Hill (~20 min, ~£15). Famous pink exterior, floral cakes, full afternoon tea. Allow 1.5 hours. Pre-booking essential — peggyporschen.com</div></div></div>
+    <div class="activity"><div class="at">17:00</div><div class="ab-inner"><div class="anr"><span class="an">Taxi to Battersea Power Station</span></div><div class="ad">~15–20 min from Belgravia. Or Elizabeth line to Battersea Power Station station.</div></div></div>
+    <div class="activity"><div class="at">17:30</div><div class="ab-inner"><div class="anr"><span class="an">Battersea chimney lift</span><span class="tag tb">pre-book</span></div><div class="ad">Glass lift inside one of the four iconic chimneys → panoramic London views. Pre-book a timed slot at batterseapowerstation.co.uk — fills up fast.</div></div></div>
+    <div class="activity"><div class="at">18:30</div><div class="ab-inner"><div class="anr"><span class="an">Thames Clipper (Uber Boat) eastward</span></div><div class="ad">Walk to Battersea Power Station Pier and board the Thames Clipper. Ride downstream: Chelsea, Embankment (Big Ben from the water!), Bankside, South Bank, Tate Modern, Millennium Bridge.</div></div></div>
+    <div class="activity"><div class="at">19:30</div><div class="ab-inner"><div class="anr"><span class="an">Arrive Bankside / South Bank</span></div><div class="ad">Disembark at Bankside or London Bridge Pier. The South Bank in the evening is alive — performers, the Globe, views across to the lit City skyline.</div></div></div>
+    <div class="activity"><div class="at">20:00</div><div class="ab-inner"><div class="anr"><span class="an">Dinner + The Anchor pub</span></div><div class="ad">The Anchor (Bankside) is on your list — a riverside pub from 1615 where Samuel Johnson drank. A perfect end to your biggest London day.</div></div></div>
+    <div class="day-note">This day flows beautifully west to east. The Thames Clipper ride ties it all together.</div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day-content" id="day-5">
+    <div class="day-header"><div><div class="day-title">East London → Departure</div><div class="day-sub">Tower · Tower Bridge · Leadenhall · Borough Market · Heathrow</div></div><span class="wb wb-both">Both together</span></div>
+    <div class="activity"><div class="at">08:00</div><div class="ab-inner"><div class="anr"><span class="an">Check out / store bags</span></div><div class="ad">Ask the hotel to hold luggage. You'll collect around 1:45pm before heading to the airport.</div></div></div>
+    <div class="activity"><div class="at">08:30</div><div class="ab-inner"><div class="anr"><span class="an">Tube to Tower Hill</span></div><div class="ad">Victoria → Tower Hill via District or Circle line (~30 min). Direct and simple.</div></div></div>
+    <div class="activity"><div class="at">09:00</div><div class="ab-inner"><div class="anr"><span class="an">Tower of London</span><span class="tag tb">pre-book</span></div><div class="ad">Opens 9am Fridays. Crown Jewels, Yeoman Warders, the White Tower. Budget a full 2 hours. Pre-book at hrp.org.uk — cheaper online and no queue at the gate.</div></div></div>
+    <div class="activity"><div class="at">11:10</div><div class="ab-inner"><div class="anr"><span class="an">Tower Bridge</span></div><div class="ad">Walk across — free. Optional: £13.40pp for the glass floor. Photo spot: Horselydown Old Stairs on Shad Thames (south bank, just across) — the best angle of the bridge.</div></div></div>
+    <div class="activity"><div class="at">11:45</div><div class="ab-inner"><div class="anr"><span class="an">Walk to Leadenhall Market</span></div><div class="ad">15-min walk through the City. Victorian iron-and-glass market in cream and burgundy. The real-world Diagon Alley location from the first Harry Potter film.</div></div></div>
+    <div class="activity"><div class="at">12:00</div><div class="ab-inner"><div class="anr"><span class="an">Leadenhall Market</span></div><div class="ad">30 min here. Have a coffee. Look up. It's beautiful.</div></div></div>
+    <div class="activity"><div class="at">12:30</div><div class="ab-inner"><div class="anr"><span class="an">Borough Market — final London lunch</span></div><div class="ad">20-min walk via Monument and London Bridge. Open Fridays until 6pm. Graze the stalls — Bread Ahead for pastries, The Pie Hole is on your list.</div></div></div>
+    <div class="activity"><div class="at">13:15</div><div class="ab-inner"><div class="anr"><span class="an">Collect bags from hotel</span></div><div class="ad">London Bridge → Victoria by tube (~10 min). Quick and straightforward.</div></div></div>
+    <div class="activity"><div class="at">13:45</div><div class="ab-inner"><div class="anr"><span class="an">Head to Heathrow</span></div><div class="ad">Victoria → Paddington (Circle line, ~20 min) → Elizabeth line to Heathrow (~35–40 min, covered by Oyster). Arrives ~2:45pm — a comfortable 3 hours before your flight.</div></div></div>
+    <div class="activity"><div class="at">17:40</div><div class="ab-inner"><div class="anr"><span class="an">Flight home ✈</span></div><div class="ad">You've done London properly. Safe travels.</div></div></div>
+    <div class="day-note">Tower → Tower Bridge → Leadenhall → Borough are all within easy walking distance. A perfect final morning.</div>
+  </div>
+</div>
+
+<!-- BOOKINGS -->
+<div class="view" id="view-bookings">
+  <div class="alert-banner"><div class="alert-title">⚠️ You're there in 2 days</div><div class="alert-body">WB Studio Tour, Peggy Porschen, and Battersea Chimney Lift all need to be booked today. These sell out well in advance in summer.</div></div>
+  <div class="sh">Book today</div>
+  <div class="bc"><div><div class="bn">WB Studio Tour</div><div class="bday">Wed Jun 17</div><div class="bnote">Sells out weeks ahead in summer — book tonight</div><a class="burl" href="https://www.wbstudiotour.co.uk" target="_blank">wbstudiotour.co.uk ↗</a></div><span class="ub ut">Today</span></div>
+  <div class="bc"><div><div class="bn">Peggy Porschen</div><div class="bday">Thu Jun 18</div><div class="bnote">Very popular — call or book online immediately</div><a class="burl" href="https://www.peggyporschen.com" target="_blank">peggyporschen.com ↗</a></div><span class="ub ut">Today</span></div>
+  <div class="bc"><div><div class="bn">Battersea Chimney Lift</div><div class="bday">Thu Jun 18</div><div class="bnote">Timed entry slots — book alongside WB today</div><a class="burl" href="https://www.batterseapowerstation.co.uk" target="_blank">batterseapowerstation.co.uk ↗</a></div><span class="ub ut">Today</span></div>
+  <div class="sh">Book this week</div>
+  <div class="bc"><div><div class="bn">Tower of London</div><div class="bday">Fri Jun 19</div><div class="bnote">Cheaper online + skip the queue at the gate</div><a class="burl" href="https://www.hrp.org.uk/tower-of-london" target="_blank">hrp.org.uk/tower-of-london ↗</a></div><span class="ub us">This week</span></div>
+  <div class="bc"><div><div class="bn">Churchill War Rooms</div><div class="bday">Mon Jun 15</div><div class="bnote">Popular in summer — pre-booking recommended</div><a class="burl" href="https://www.iwm.org.uk/visits/churchill-war-rooms" target="_blank">iwm.org.uk ↗</a></div><span class="ub us">This week</span></div>
+  <div class="bc"><div><div class="bn">Mithraeum</div><div class="bday">Tue Jun 16</div><div class="bnote">Free but timed entry required — limited slots</div><a class="burl" href="https://www.londonmithraeum.com" target="_blank">londonmithraeum.com ↗</a></div><span class="ub us">This week</span></div>
+  <div class="bc"><div><div class="bn">West End show</div><div class="bday">Wed Jun 17 (evening)</div><div class="bnote">Check TodayTix or Leicester Square TKTS booth</div><a class="burl" href="https://www.todaytix.com" target="_blank">todaytix.com ↗</a></div><span class="ub us">This week</span></div>
+  <div class="sh">Optional</div>
+  <div class="bc"><div><div class="bn">Tower Bridge glass floor</div><div class="bday">Fri Jun 19</div><div class="bnote">£13.40pp — walking across is free</div><a class="burl" href="https://www.towerbridge.org.uk" target="_blank">towerbridge.org.uk ↗</a></div><span class="ub uo">Optional</span></div>
+  <div class="bc"><div><div class="bn">British Museum timed entry</div><div class="bday">Tue Jun 16</div><div class="bnote">Free entry but timed slots recommended to skip queues</div><a class="burl" href="https://www.britishmuseum.org" target="_blank">britishmuseum.org ↗</a></div><span class="ub uo">Optional</span></div>
+</div>
+
+<!-- TRADEOFFS -->
+<div class="view" id="view-tradeoffs">
+  <div style="padding:14px 24px;font-size:12px;color:#666;line-height:1.7;border-bottom:1px solid #ECEEE8">13 must-dos plus the WB Studio Tour across 3.5 shared days means some things didn't make the cut. Here's what was dropped and why.</div>
+  <div class="tc"><div class="ti">❌</div><div><div class="tname">Camden Market<span class="tlabel">not in itinerary</span></div><div class="treason">No clean slot — too far north from other clusters. Geoff can check it out solo on a Jun 15 or 16 evening; Northern line from South Kensington to Camden Town is ~35 min.</div></div></div>
+  <div class="tc"><div class="ti">🟡</div><div><div class="tname">Marylebone + Daunt Books<span class="tlabel">stretch goal</span></div><div class="treason">Narrowly missed the cut. On Jun 19, if Tower of London moves quickly, Daunt Books → Paddington for the Elizabeth line to Heathrow is a lovely last act. Baker Street is 10 min from Paddington.</div></div></div>
+  <div class="tc"><div class="ti">❌</div><div><div class="tname">Greenwich + Old Royal Naval College<span class="tlabel">not in itinerary</span></div><div class="treason">You chose the East London cluster (Tower + Leadenhall) over Greenwich — the right call. Greenwich needs a dedicated half-day.</div></div></div>
+  <div class="tc"><div class="ti">❌</div><div><div class="tname">Imperial War Museum<span class="tlabel">not in itinerary</span></div><div class="treason">Churchill War Rooms + V&amp;A fills Monday. An option if Geoff finishes either solo day early — it's in Lambeth, accessible from both areas.</div></div></div>
+  <div class="tc"><div class="ti">👁</div><div><div class="tname">Westminster Abbey<span class="tlabel">seen incidentally</span></div><div class="treason">You'll see the exterior on Day 1's Westminster Bridge walk. £29 admission — skip unless you feel strongly about going inside.</div></div></div>
+  <div class="tc"><div class="ti">👁</div><div><div class="tname">London Eye<span class="tlabel">seen incidentally</span></div><div class="treason">Not on your must-do list. You'll see it from Westminster Bridge. The Battersea Chimney Lift offers better views.</div></div></div>
+  <div class="tc"><div class="ti">🚫</div><div><div class="tname">Day trips (Oxford / Bath / Cambridge)<span class="tlabel">skipped</span></div><div class="treason">Too many London must-dos to sacrifice a full day. If you want to reconsider, you'd need to cut 3–4 London items.</div></div></div>
+  <div class="tc" style="border-bottom:none"><div class="ti">⚡</div><div><div class="tname">Portobello Rd antiques market<span class="tlabel">partial</span></div><div class="treason">The famous antiques stalls are mainly Saturdays. You'll walk Portobello Road on Thursday (Jun 18) but without the market vendors. The neighbourhood is still worth the visit.</div></div></div>
+  <div class="adj"><div class="adj-t">Want to adjust?</div><div class="adj-b">If Camden or Marylebone/Daunt Books matter to Kathy, the most natural swap is trading part of the Jun 19 morning for Marylebone, which sits right on the way to Paddington for the Elizabeth line to Heathrow.</div></div>
+</div>
+
+<div class="footer">London 2026 &middot; Geoff &amp; Kathy &middot; Have a wonderful trip</div>
+</div>
+
+<script>
+function switchTab(t,el){
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active')});
+  el.classList.add('active');
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
+  document.getElementById('view-'+t).classList.add('active');
+}
+function switchDay(n){
+  document.querySelectorAll('.day-content').forEach(function(d){d.classList.remove('active')});
+  document.getElementById('day-'+n).classList.add('active');
+  document.querySelectorAll('.day-btn').forEach(function(b){b.classList.remove('ab','ag')});
+  var btn=document.getElementById('db'+n);
+  btn.classList.add([1,2].indexOf(n)>=0?'ag':'ab');
+}
+</script>
+</body>
+</html>
